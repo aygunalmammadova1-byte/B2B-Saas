@@ -8,9 +8,9 @@ import { fmtRange } from "@/lib/format";
 export default function ServiceCard({ service }) {
   if (!service) return null;
   return (
-    <div data-testid={`service-card-${service.id}`} className="group relative bg-white border border-slate-200 rounded-xl p-5 hover:border-blue-200 hover:shadow-[0_4px_24px_rgba(15,23,42,0.06)] transition-all">
+    <div data-testid={`service-card-${service.id}`} className="group relative premium-card p-5">
       {service.sponsored && (
-        <Badge className="absolute top-4 right-4 bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-100 text-[10px]">
+        <Badge className="absolute top-4 right-4 bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 text-[10px] shadow-sm">
           <Crown className="w-3 h-3 mr-1" /> Sponsorlu
         </Badge>
       )}

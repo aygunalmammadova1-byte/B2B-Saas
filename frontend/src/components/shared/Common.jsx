@@ -9,18 +9,18 @@ export function StatCard({ icon: Icon, label, value, change, accent = "blue", te
     indigo: "bg-indigo-50 text-indigo-600",
   };
   return (
-    <div data-testid={testId} className="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-[0_4px_20px_rgba(15,23,42,0.06)] transition-shadow">
+    <div data-testid={testId} className="bg-white border border-slate-200 rounded-xl p-5 hover:border-blue-200 hover:shadow-[0_4px_20px_rgba(15,23,42,0.06)] transition-all">
       <div className="flex items-start justify-between">
         <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${accentMap[accent]}`}>
           {Icon && <Icon className="w-5 h-5" />}
         </div>
         {change != null && (
-          <span className={`text-xs font-semibold ${change >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
+          <span className={`text-xs font-semibold tabular-nums ${change >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
             {change >= 0 ? "+" : ""}{change}%
           </span>
         )}
       </div>
-      <div className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{value}</div>
+      <div className="mt-3 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{value}</div>
       <div className="text-sm text-slate-500 mt-0.5">{label}</div>
     </div>
   );

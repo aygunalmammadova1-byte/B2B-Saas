@@ -32,8 +32,8 @@ export default function CompanyCard({ company, onShortlist, isShortlisted, showC
           <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
             <span className="flex items-center gap-1">
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span className="font-semibold text-slate-900">{company.rating?.toFixed(1)}</span>
-              <span>({company.review_count})</span>
+              <span className="font-semibold text-slate-900 tabular-nums">{company.rating?.toFixed(1)}</span>
+              <span className="tabular-nums">({company.review_count})</span>
             </span>
             <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{company.location}</span>
             <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5" />{company.company_size}</span>

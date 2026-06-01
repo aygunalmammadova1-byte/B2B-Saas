@@ -31,17 +31,17 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative grain-bg overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-50/40 via-transparent to-transparent pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 lg:pt-28 lg:pb-28">
+      <section className="relative mesh-bg noise-overlay overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-transparent pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 lg:pt-28 lg:pb-28 relative">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-6 animate-fade-up border border-blue-100">
               <Sparkles className="w-3.5 h-3.5" /> Azərbaycanın B2B xidmət marketplace-i
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.05] text-balance">
-              Bizneslər üçün <span className="text-blue-600">peşəkar xidmət şirkətləri</span> tap
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.02] text-balance animate-fade-up-delay-1">
+              Bizneslər üçün <span className="gradient-text">peşəkar xidmət şirkətləri</span> tap
             </h1>
-            <p className="text-lg text-slate-600 mt-6 leading-relaxed max-w-2xl">
+            <p className="text-lg text-slate-600 mt-6 leading-relaxed max-w-2xl text-pretty animate-fade-up-delay-2">
               Düzgün agentliyi tapın, brief göndərin və saatlar içində təkliflər alın. Doğrulanmış 500+ şirkət, real rəylər və şəffaf qiymətləndirmə.
             </p>
           </div>
@@ -88,15 +88,15 @@ export default function Home() {
           </form>
 
           {/* Trust stats */}
-          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl">
+          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl animate-fade-up-delay-3">
             {[
               { v: "500+", l: "Doğrulanmış şirkət" },
               { v: "20", l: "Xidmət kateqoriyası" },
               { v: "2,400+", l: "Tamamlanmış layihə" },
               { v: "4.8/5", l: "Orta müştəri reytinqi" },
             ].map((s) => (
-              <div key={s.l}>
-                <div className="text-3xl font-bold tracking-tight text-slate-900">{s.v}</div>
+              <div key={s.l} className="border-l-2 border-blue-200 pl-4">
+                <div className="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">{s.v}</div>
                 <div className="text-sm text-slate-500 mt-1">{s.l}</div>
               </div>
             ))}
