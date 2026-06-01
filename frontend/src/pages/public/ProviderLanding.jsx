@@ -52,7 +52,7 @@ export default function ProviderLanding() {
             { t: "Brand görünürlüyü", d: "Peşəkar profil, portfolio və müştəri rəyləri ilə güvən qazanın." },
             { t: "Şəffaf analitika", d: "Profil baxışları, lead-lər və konversiya nisbətlərini izləyin." },
           ].map((c) => (
-            <div key={c.t} className="bg-white border border-slate-200 rounded-xl p-6">
+            <div key={c.t} className="panel p-6">
               <h3 className="font-semibold text-slate-900 text-lg">{c.t}</h3>
               <p className="text-slate-600 mt-2 text-sm leading-relaxed">{c.d}</p>
             </div>

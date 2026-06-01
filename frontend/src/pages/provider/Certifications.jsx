@@ -47,7 +47,7 @@ export default function Certifications() {
         </TabsList>
 
         <TabsContent value="certs" className="mt-6 space-y-4">
-          <form onSubmit={addCert} className="bg-white border border-slate-200 rounded-xl p-5">
+          <form onSubmit={addCert} className="panel p-5">
             <h3 className="font-semibold text-slate-900 mb-4">Yeni sertifikat</h3>
             <div className="grid sm:grid-cols-2 gap-3">
               <div><Label>Ad *</Label><Input required value={newCert.name} onChange={(e) => setNewCert({ ...newCert, name: e.target.value })} className="h-11 mt-1" data-testid="cert-name" /></div>
@@ -61,7 +61,7 @@ export default function Certifications() {
           {certs.length > 0 && (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {certs.map((c) => (
-                <div key={c.id} className="bg-white border border-slate-200 rounded-xl p-5">
+                <div key={c.id} className="panel p-5">
                   <div className="flex items-center gap-2 mb-2"><ShieldCheck className="w-5 h-5 text-emerald-600" /><h4 className="font-semibold text-slate-900">{c.name}</h4></div>
                   <div className="text-sm text-slate-500">{c.issuer}</div>
                   <div className="text-xs text-slate-400 mt-2">Bitmə: {c.expiry_date || "—"}</div>
@@ -73,7 +73,7 @@ export default function Certifications() {
         </TabsContent>
 
         <TabsContent value="awards" className="mt-6 space-y-4">
-          <form onSubmit={addAward} className="bg-white border border-slate-200 rounded-xl p-5">
+          <form onSubmit={addAward} className="panel p-5">
             <h3 className="font-semibold text-slate-900 mb-4">Yeni mükafat</h3>
             <div className="grid sm:grid-cols-2 gap-3">
               <div><Label>Ad *</Label><Input required value={newAward.name} onChange={(e) => setNewAward({ ...newAward, name: e.target.value })} className="h-11 mt-1" data-testid="award-name" /></div>
@@ -86,7 +86,7 @@ export default function Certifications() {
           {awards.length > 0 && (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {awards.map((a) => (
-                <div key={a.id} className="bg-white border border-slate-200 rounded-xl p-5">
+                <div key={a.id} className="panel p-5">
                   <div className="flex items-center gap-2 mb-2"><Award className="w-5 h-5 text-amber-500" /><h4 className="font-semibold text-slate-900">{a.name}</h4></div>
                   <div className="text-sm text-slate-500">{a.organization} • {a.year}</div>
                   {a.description && <p className="text-sm text-slate-600 mt-2">{a.description}</p>}

@@ -27,7 +27,7 @@ export default function BriefDetail() {
 
       <div className="grid lg:grid-cols-[1fr_280px] gap-6">
         <div className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
+          <div className="panel p-6">
             <h3 className="font-semibold text-slate-900">Layihə detalları</h3>
             <p className="text-slate-700 mt-3 leading-relaxed">{brief.description}</p>
             {brief.expected_result && (
@@ -38,7 +38,7 @@ export default function BriefDetail() {
             )}
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
+          <div className="panel p-6">
             <h3 className="font-semibold text-slate-900 mb-4">Gələn təkliflər ({brief.proposals?.length || 0})</h3>
             {(!brief.proposals || brief.proposals.length === 0) ? (
               <div className="text-sm text-slate-500 text-center py-8">Hələ təklif yoxdur. Provider-lər brief-ə baxır.</div>
@@ -78,7 +78,7 @@ export default function BriefDetail() {
         </div>
 
         <aside className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
+          <div className="panel p-5">
             <h4 className="font-semibold text-slate-900 mb-3">Məlumat</h4>
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between"><dt className="text-slate-500">Büdcə</dt><dd className="font-semibold">{fmtRange(brief.budget_min, brief.budget_max)}</dd></div>

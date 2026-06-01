@@ -26,7 +26,7 @@ export default function BuyerDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6 mt-6">
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-6">
+        <div className="lg:col-span-2 panel p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-slate-900">Son brief-lər</h3>
             <Link to="/buyer/briefs" className="text-sm text-blue-600 font-semibold">Hamısı</Link>
@@ -48,7 +48,7 @@ export default function BuyerDashboard() {
           )}
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-3">Tövsiyə olunan</h3>
           <div className="space-y-2 text-sm">
             <Link to="/services?category=seo" className="block p-3 rounded-lg hover:bg-slate-50 border border-slate-100">

@@ -80,7 +80,7 @@ export default function ServiceForm() {
       />
 
       <form onSubmit={submit} className="space-y-6">
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
+        <section className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Əsas məlumatlar</h3>
           <div className="space-y-4">
             <div><Label>Xidmət adı <span className="text-rose-500">*</span></Label><Input required value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Məs: SEO Audit və Optimizasiya" className="h-11 mt-1" data-testid="srv-name" /></div>
@@ -100,7 +100,7 @@ export default function ServiceForm() {
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
+        <section className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Qiymət və müddət</h3>
           <div className="grid sm:grid-cols-3 gap-4">
             <div><Label>Min qiymət (AZN)</Label><Input type="number" required value={form.price_min} onChange={(e) => update("price_min", Number(e.target.value))} className="h-11 mt-1" data-testid="srv-min" /></div>
@@ -109,7 +109,7 @@ export default function ServiceForm() {
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
+        <section className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Detallar</h3>
           <div className="space-y-4">
             <div>
@@ -127,7 +127,7 @@ export default function ServiceForm() {
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
+        <section className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Status</h3>
           <Select value={form.status} onValueChange={(v) => update("status", v)}>
             <SelectTrigger className="h-11 w-full sm:w-64" data-testid="srv-status"><SelectValue /></SelectTrigger>

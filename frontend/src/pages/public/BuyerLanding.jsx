@@ -34,7 +34,7 @@ export default function BuyerLanding() {
             { i: FileText, t: "2. Brief göndər", d: "Layihəni təsvir et və seçilmiş şirkətlərə birbaşa göndər." },
             { i: MessageSquare, t: "3. Təklif al", d: "Saatlar içində təkliflər alın, danışın və başlayın." },
           ].map((s) => (
-            <div key={s.t} className="bg-white border border-slate-200 rounded-xl p-8 text-center">
+            <div key={s.t} className="panel p-8 text-center">
               <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto"><s.i className="w-6 h-6" /></div>
               <h3 className="font-semibold text-slate-900 text-lg mt-4">{s.t}</h3>
               <p className="text-slate-600 mt-2 text-sm">{s.d}</p>

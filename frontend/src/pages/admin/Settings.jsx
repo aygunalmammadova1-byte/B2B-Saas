@@ -16,7 +16,7 @@ export default function Settings() {
   return (
     <div className="max-w-2xl">
       <PageHeader title="Platforma ayarları" />
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <div className="panel p-6 space-y-4">
         <div><Label>Site adı</Label><Input value={s.site_name || ""} onChange={(e) => update("site_name", e.target.value)} className="h-11 mt-1" /></div>
         <div><Label>Default dil</Label><Input value={s.default_language || ""} onChange={(e) => update("default_language", e.target.value)} className="h-11 mt-1" /></div>
         <div><Label>Valyuta</Label><Input value={s.currency || ""} onChange={(e) => update("currency", e.target.value)} className="h-11 mt-1" /></div>

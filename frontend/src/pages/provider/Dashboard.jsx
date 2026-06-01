@@ -68,17 +68,17 @@ export default function ProviderDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6 mt-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="panel p-6">
           <h3 className="font-semibold text-slate-900">Xidmətlər</h3>
           <div className="text-3xl font-bold text-slate-900 mt-2">{analytics.services || 0}</div>
           <Button asChild size="sm" variant="link" className="p-0 mt-1 text-blue-600"><Link to="/provider/services">İdarə et →</Link></Button>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="panel p-6">
           <h3 className="font-semibold text-slate-900">Portfolio</h3>
           <div className="text-3xl font-bold text-slate-900 mt-2">{analytics.portfolio || 0}</div>
           <Button asChild size="sm" variant="link" className="p-0 mt-1 text-blue-600"><Link to="/provider/portfolio">İdarə et →</Link></Button>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="panel p-6">
           <h3 className="font-semibold text-slate-900">Mövcud plan</h3>
           <div className="text-3xl font-bold text-slate-900 mt-2 capitalize">{company?.plan || "free"}</div>
           <Button asChild size="sm" variant="link" className="p-0 mt-1 text-blue-600"><Link to="/provider/billing">Yenilə →</Link></Button>
@@ -86,7 +86,7 @@ export default function ProviderDashboard() {
       </div>
 
       {planStatus && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 mt-6">
+        <div className="panel p-6 mt-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-slate-900">Plan istifadəsi</h3>
             <Button asChild size="sm" variant="link" className="text-blue-600 p-0"><Link to="/provider/billing">Plan dəyiş →</Link></Button>

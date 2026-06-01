@@ -43,7 +43,7 @@ export default function TeamMemberForm() {
         { label: editing ? "Redaktə et" : "Yeni üzv" },
       ]} />
       <PageHeader title={editing ? "Komanda üzvünü redaktə et" : "Yeni komanda üzvü"} />
-      <form onSubmit={submit} className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <form onSubmit={submit} className="panel p-6 space-y-4">
         <div><Label>Ad Soyad *</Label><Input required value={form.name} onChange={(e) => update("name", e.target.value)} className="h-11 mt-1" data-testid="tm-name" /></div>
         <div><Label>Vəzifə *</Label><Input required value={form.role} onChange={(e) => update("role", e.target.value)} className="h-11 mt-1" /></div>
         <div><Label>Bio</Label><Textarea rows={3} value={form.bio || ""} onChange={(e) => update("bio", e.target.value)} className="mt-1" /></div>

@@ -6,8 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import CategoryCard from "@/components/marketplace/CategoryCard";
 import CompanyCard from "@/components/marketplace/CompanyCard";
+import { useI18n } from "@/lib/i18n";
 
 export default function Home() {
+  const { t } = useI18n();
   const [tab, setTab] = useState("services");
   const [query, setQuery] = useState("");
   const [categories, setCategories] = useState([]);
@@ -36,13 +38,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 lg:pt-28 lg:pb-28 relative">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-6 animate-fade-up border border-blue-100">
-              <Sparkles className="w-3.5 h-3.5" /> Azərbaycanın B2B xidmət marketplace-i
+              <Sparkles className="w-3.5 h-3.5" /> {t("home.badge")}
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.02] text-balance animate-fade-up-delay-1">
-              Bizneslər üçün <span className="gradient-text">peşəkar xidmət şirkətləri</span> tap
+              {t("home.hero_pre")} <span className="gradient-text">{t("home.hero_hl")}</span> {t("home.hero_post")}
             </h1>
             <p className="text-lg text-slate-600 mt-6 leading-relaxed max-w-2xl text-pretty animate-fade-up-delay-2">
-              Düzgün agentliyi tapın, brief göndərin və saatlar içində təkliflər alın. Doğrulanmış 500+ şirkət, real rəylər və şəffaf qiymətləndirmə.
+              {t("home.hero_sub")}
             </p>
           </div>
 
@@ -51,10 +53,10 @@ export default function Home() {
             <Tabs value={tab} onValueChange={setTab}>
               <TabsList className="bg-white border border-slate-200 p-1 rounded-full">
                 <TabsTrigger value="services" data-testid="tab-services" className="rounded-full data-[state=active]:bg-blue-600 data-[state=active]:text-white px-5">
-                  Xidmət axtar
+                  {t("search.services")}
                 </TabsTrigger>
                 <TabsTrigger value="companies" data-testid="tab-companies" className="rounded-full data-[state=active]:bg-blue-600 data-[state=active]:text-white px-5">
-                  Şirkət axtar
+                  {t("search.companies")}
                 </TabsTrigger>
               </TabsList>
             </Tabs>
@@ -64,15 +66,15 @@ export default function Home() {
                 data-testid="hero-search-input"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={tab === "services" ? "Məs: SEO, web development, branding..." : "Məs: marketing agentliyi..."}
+                placeholder={tab === "services" ? t("home.search_ph_services") : t("home.search_ph_companies")}
                 className="flex-1 px-3 py-3 text-base outline-none bg-transparent"
               />
               <Button type="submit" data-testid="hero-search-btn" className="bg-blue-600 hover:bg-blue-700 rounded-xl px-6">
-                Axtar <ArrowRight className="w-4 h-4 ml-1" />
+                {t("btn.search")} <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </div>
             <div className="flex flex-wrap items-center gap-2 mt-4 text-sm text-slate-500">
-              <span>Populyar:</span>
+              <span>{t("home.popular")}</span>
               {["SEO", "Web Development", "Branding", "Mobile App", "Marketing"].map((p) => (
                 <button
                   key={p}
@@ -90,10 +92,10 @@ export default function Home() {
           {/* Trust stats */}
           <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl animate-fade-up-delay-3">
             {[
-              { v: "500+", l: "Doğrulanmış şirkət" },
-              { v: "20", l: "Xidmət kateqoriyası" },
-              { v: "2,400+", l: "Tamamlanmış layihə" },
-              { v: "4.8/5", l: "Orta müştəri reytinqi" },
+              { v: "500+", l: t("home.stat_companies") },
+              { v: "20", l: t("home.stat_categories") },
+              { v: "2,400+", l: t("home.stat_projects") },
+              { v: "4.8/5", l: t("home.stat_rating") },
             ].map((s) => (
               <div key={s.l} className="border-l-2 border-blue-200 pl-4">
                 <div className="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">{s.v}</div>
@@ -110,7 +112,7 @@ export default function Home() {
           <Link to={ads[0].link || "#"} data-testid="homepage-ad" className="block relative rounded-2xl overflow-hidden border border-amber-200 bg-gradient-to-r from-amber-50 to-blue-50 p-6 hover:shadow-md transition-shadow">
             <span className="absolute top-3 right-3 text-[10px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">SPONSORLU</span>
             <h3 className="text-xl font-bold text-slate-900">{ads[0].title}</h3>
-            <p className="text-sm text-slate-600 mt-1">Provider olun, ilk lead-i pulsuz alın və yüksək keyfiyyətli alıcılara çıxış əldə edin.</p>
+            <p className="text-sm text-slate-600 mt-1">{t("home.ad_sub")}</p>
           </Link>
         </section>
       )}
@@ -119,11 +121,11 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Populyar kateqoriyalar</h2>
-            <p className="text-slate-500 mt-2">Sizə uyğun xidmət kateqoriyasını seçin</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">{t("home.cat_title")}</h2>
+            <p className="text-slate-500 mt-2">{t("home.cat_sub")}</p>
           </div>
           <Link to="/services" className="hidden sm:flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700">
-            Hamısına bax <ArrowRight className="w-4 h-4" />
+            {t("home.see_all")} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -135,11 +137,11 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Featured şirkətlər</h2>
-            <p className="text-slate-500 mt-2">Reytinqi yüksək və doğrulanmış agentliklər</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">{t("home.featured_title")}</h2>
+            <p className="text-slate-500 mt-2">{t("home.featured_sub")}</p>
           </div>
           <Link to="/companies" className="hidden sm:flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700">
-            Hamısına bax <ArrowRight className="w-4 h-4" />
+            {t("home.see_all")} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -152,13 +154,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">Buyer üçün</span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-3">Necə işləyir?</h2>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">{t("home.buyer_eyebrow")}</span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-3">{t("home.howitworks")}</h2>
               <div className="mt-8 space-y-6">
                 {[
-                  { i: Search, t: "Axtar və müqayisə et", d: "Filtrlərlə uyğun şirkətləri tapın, profilləri yoxlayın və müqayisə edin." },
-                  { i: FileText, t: "Brief göndər", d: "Layihənizi detallı təsvir edin və seçilmiş şirkətlərə birbaşa göndərin." },
-                  { i: MessageSquare, t: "Təklif al və başla", d: "Saatlar içində təkliflər alın, danışın və ən uyğununu seçin." },
+                  { i: Search, t: t("home.buyer_s1_t"), d: t("home.buyer_s1_d") },
+                  { i: FileText, t: t("home.buyer_s2_t"), d: t("home.buyer_s2_d") },
+                  { i: MessageSquare, t: t("home.buyer_s3_t"), d: t("home.buyer_s3_d") },
                 ].map((s, i) => (
                   <div key={i} className="flex gap-4">
                     <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
@@ -172,17 +174,17 @@ export default function Home() {
                 ))}
               </div>
               <Button asChild className="mt-8 bg-blue-600 hover:bg-blue-700">
-                <Link to="/register/buyer" data-testid="cta-buyer">Buyer kimi başla</Link>
+                <Link to="/register/buyer" data-testid="cta-buyer">{t("home.start_buyer")}</Link>
               </Button>
             </div>
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600">Provider üçün</span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-3">Şirkətinizi inkişaf etdirin</h2>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600">{t("home.provider_eyebrow")}</span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-3">{t("home.grow_company")}</h2>
               <div className="mt-8 space-y-6">
                 {[
-                  { i: Building2, t: "Peşəkar profil yarat", d: "Şirkətinizi, xidmətlərinizi və portfolionu sərgiləyin." },
-                  { i: TrendingUp, t: "Yeni lead-lər qazan", d: "Aktiv brief-lərə təklif göndərin, yüksək keyfiyyətli alıcılara çıxın." },
-                  { i: Shield, t: "Doğrulanmış olun", d: "Verified badge alın və müştəri etibarını artırın." },
+                  { i: Building2, t: t("home.prov_s1_t"), d: t("home.prov_s1_d") },
+                  { i: TrendingUp, t: t("home.prov_s2_t"), d: t("home.prov_s2_d") },
+                  { i: Shield, t: t("home.prov_s3_t"), d: t("home.prov_s3_d") },
                 ].map((s, i) => (
                   <div key={i} className="flex gap-4">
                     <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
@@ -196,7 +198,7 @@ export default function Home() {
                 ))}
               </div>
               <Button asChild variant="outline" className="mt-8" data-testid="cta-provider">
-                <Link to="/register/provider">Provider kimi başla</Link>
+                <Link to="/register/provider">{t("home.start_provider")}</Link>
               </Button>
             </div>
           </div>
@@ -208,14 +210,14 @@ export default function Home() {
         <div className="rounded-3xl bg-slate-900 text-white p-10 sm:p-14 overflow-hidden relative">
           <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,#3b82f6,transparent_50%)]" />
           <div className="relative max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Layihəniz üçün ən uyğun komandanı tapın</h2>
-            <p className="text-slate-300 mt-4">İlk brief-iniz pulsuzdur. 24 saat ərzində ilk təkliflərinizi alın.</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{t("home.cta_title")}</h2>
+            <p className="text-slate-300 mt-4">{t("home.cta_sub")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild className="bg-blue-600 hover:bg-blue-700" data-testid="cta-bottom-buyer">
-                <Link to="/register/buyer">Brief göndər</Link>
+                <Link to="/register/buyer">{t("home.cta_send_brief")}</Link>
               </Button>
               <Button asChild variant="outline" className="border-slate-700 bg-transparent text-white hover:bg-white/10 hover:text-white">
-                <Link to="/services">Xidmətlərə bax</Link>
+                <Link to="/services">{t("home.cta_view_services")}</Link>
               </Button>
             </div>
           </div>

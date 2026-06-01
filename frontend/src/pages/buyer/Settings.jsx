@@ -13,7 +13,7 @@ export default function Settings() {
   return (
     <div className="max-w-2xl">
       <PageHeader title="Ayarlar" description="Hesab parametrlərini idarə edin" />
-      <form onSubmit={(e) => { e.preventDefault(); toast.success("Yadda saxlandı"); }} className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <form onSubmit={(e) => { e.preventDefault(); toast.success("Yadda saxlandı"); }} className="panel p-6 space-y-4">
         <div>
           <Label>Ad Soyad</Label>
           <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} className="h-11 mt-1" data-testid="settings-name" />

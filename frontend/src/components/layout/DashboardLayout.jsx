@@ -75,7 +75,7 @@ export default function DashboardLayout({ role }) {
         <div className="h-full flex flex-col">
           <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200">
             <Link to="/" className="flex items-center gap-2 font-bold tracking-tight">
-              <span className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center text-white shadow-sm">
                 <Briefcase className="w-4 h-4" />
               </span>
               <span className="text-slate-900">BizMarket</span>
@@ -96,7 +96,7 @@ export default function DashboardLayout({ role }) {
               const Icon = n.icon;
               if (n.external) {
                 return (
-                  <Link key={n.to} to={n.to} data-testid={`sidenav-${n.to.replace(/\//g, "-")}`} className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-lg">
+                  <Link key={n.to} to={n.to} data-testid={`sidenav-${n.to.replace(/\//g, "-")}`} className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-lg transition-colors">
                     <Icon className="w-4 h-4" />
                     {n.label}
                   </Link>
@@ -108,8 +108,8 @@ export default function DashboardLayout({ role }) {
                   to={n.to}
                   data-testid={`sidenav-${n.to.replace(/\//g, "-")}`}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                      isActive ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-50 hover:text-blue-600"
+                    `flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all ${
+                      isActive ? "nav-active-bar bg-blue-50 text-blue-700 font-semibold" : "text-slate-600 hover:bg-slate-50 hover:text-blue-600"
                     }`
                   }
                 >
@@ -137,7 +137,7 @@ export default function DashboardLayout({ role }) {
 
       {/* Main */}
       <div className="flex-1 min-w-0">
-        <div className="h-16 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between sticky top-0 z-20">
+        <div className="h-16 elevated-sticky border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between sticky top-0 z-20">
           <div className="flex items-center gap-3">
             <button onClick={() => setOpen(true)} className="lg:hidden text-slate-600"><Menu className="w-5 h-5" /></button>
             <span className="text-sm text-slate-500">Xoş gəldiniz, <span className="font-medium text-slate-900">{user?.name?.split(" ")[0]}</span></span>

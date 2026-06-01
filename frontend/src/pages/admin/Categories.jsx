@@ -124,7 +124,7 @@ export default function Categories() {
         </Dialog>
       } />
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="panel overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
             <tr><th className="p-3 text-left">Ad</th><th className="p-3 text-left">Slug</th><th className="p-3 text-left">Sıra</th><th className="p-3 text-right"></th></tr>

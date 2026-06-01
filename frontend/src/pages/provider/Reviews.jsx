@@ -19,7 +19,7 @@ export default function ProviderReviews() {
   ) : (
     <div className="space-y-3">
       {items.map((r) => (
-        <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-5">
+        <div key={r.id} className="panel p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2"><span className="font-semibold">{r.user_name}</span><span className="flex">{[...Array(5)].map((_, i) => <Star key={i} className={`w-3.5 h-3.5 ${i < r.rating ? "fill-amber-400 text-amber-400" : "text-slate-200"}`} />)}</span><StatusBadge status={r.status} /></div>

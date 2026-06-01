@@ -64,7 +64,7 @@ export default function PortfolioForm() {
       <PageHeader title={editing ? "Portfolio redaktə et" : "Yeni portfolio əlavə et"} />
 
       <form onSubmit={submit} className="space-y-6">
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
+        <section className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Layihə məlumatları</h3>
           <div className="space-y-4">
             <div><Label>Layihə adı *</Label><Input required value={form.title} onChange={(e) => update("title", e.target.value)} className="h-11 mt-1" data-testid="pf-title" /></div>
@@ -80,7 +80,7 @@ export default function PortfolioForm() {
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
+        <section className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Problem / Həll / Nəticə</h3>
           <div className="space-y-4">
             <div><Label>Problem</Label><Textarea rows={3} value={form.problem || ""} onChange={(e) => update("problem", e.target.value)} className="mt-1" /></div>
@@ -90,7 +90,7 @@ export default function PortfolioForm() {
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
+        <section className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Media</h3>
           <div className="space-y-4">
             <div><Label>Cover şəkil URL</Label><Input value={form.image_url || ""} onChange={(e) => update("image_url", e.target.value)} placeholder="https://..." className="h-11 mt-1" /></div>

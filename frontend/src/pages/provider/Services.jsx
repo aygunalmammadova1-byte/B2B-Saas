@@ -39,7 +39,7 @@ export default function Services() {
       {items.length === 0 ? (
         <EmptyState icon={Boxes} title="Xidmət yoxdur" description="İlk xidmətinizi əlavə edin." action={<Button asChild className="bg-blue-600 hover:bg-blue-700"><Link to="/provider/services/new">Xidmət əlavə et</Link></Button>} />
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="panel overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
               <tr>

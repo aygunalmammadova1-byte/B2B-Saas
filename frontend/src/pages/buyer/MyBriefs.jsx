@@ -20,7 +20,7 @@ export default function MyBriefs() {
       {briefs.length === 0 ? (
         <EmptyState icon={FileText} title="Brief yoxdur" description="İlk brief-inizi yaradın." action={<Button asChild><Link to="/buyer/briefs/new">Brief yarat</Link></Button>} />
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="panel overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
               <tr>

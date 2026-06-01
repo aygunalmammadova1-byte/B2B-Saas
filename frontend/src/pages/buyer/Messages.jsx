@@ -39,7 +39,7 @@ export default function Messages() {
       {threads.length === 0 ? (
         <EmptyState icon={MessageSquare} title="Mesaj yoxdur" description="Provider ilə əlaqə qurduqdan sonra burada görünəcək." />
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden grid md:grid-cols-[280px_1fr] min-h-[500px]">
+        <div className="panel overflow-hidden grid md:grid-cols-[280px_1fr] min-h-[500px]">
           <div className="border-r border-slate-200 max-h-[600px] overflow-y-auto">
             {threads.map((t) => (
               <button

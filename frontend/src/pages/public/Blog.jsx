@@ -13,7 +13,7 @@ export default function Blog() {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
         {posts.map((p) => (
-          <Link key={p.id} to={`/blog/${p.slug}`} className="group bg-white border border-slate-200 rounded-xl overflow-hidden hover:border-blue-200 hover:shadow-lg transition-all">
+          <Link key={p.id} to={`/blog/${p.slug}`} className="group panel overflow-hidden hover:border-blue-200 hover:shadow-lg transition-all">
             {p.cover_url && <img src={p.cover_url} alt={p.title} className="w-full h-48 object-cover" />}
             <div className="p-5">
               <div className="flex gap-2 flex-wrap mb-2">

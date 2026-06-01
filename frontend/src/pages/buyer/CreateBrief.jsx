@@ -39,7 +39,7 @@ export default function CreateBrief() {
   return (
     <div className="max-w-3xl">
       <PageHeader title="Yeni brief yarat" description="Layihənizi təsvir edin və təkliflər alın" />
-      <form onSubmit={onSubmit} className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <form onSubmit={onSubmit} className="panel p-6 space-y-4">
         <div>
           <Label>Layihə başlığı</Label>
           <Input required value={form.title} onChange={(e) => update("title", e.target.value)} placeholder="Məs: E-commerce SEO optimizasiyası" className="h-11 mt-1" data-testid="brief-title" />

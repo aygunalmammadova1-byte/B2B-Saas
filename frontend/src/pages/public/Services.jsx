@@ -57,7 +57,7 @@ export default function Services() {
 
       <div className="grid lg:grid-cols-[280px_1fr] gap-8">
         <aside className="space-y-5">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 sticky top-20">
+          <div className="panel p-5 sticky top-20">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-slate-900">Filtrlər</h3>
               <SlidersHorizontal className="w-4 h-4 text-slate-400" />
@@ -103,10 +103,10 @@ export default function Services() {
 
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {[...Array(6)].map((_, i) => <div key={i} className="bg-white border border-slate-200 rounded-xl p-5 h-64 animate-pulse" />)}
+              {[...Array(6)].map((_, i) => <div key={i} className="panel p-5 h-64 animate-pulse" />)}
             </div>
           ) : services.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-xl p-12 text-center text-slate-500">
+            <div className="panel p-12 text-center text-slate-500">
               Heç bir xidmət tapılmadı. Filtrləri yumşaldın və ya başqa açar söz yoxlayın.
             </div>
           ) : (

@@ -30,7 +30,7 @@ export default function Team() {
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {items.map((m) => (
-            <div key={m.id} className="bg-white border border-slate-200 rounded-xl p-5 text-center">
+            <div key={m.id} className="panel p-5 text-center">
               {m.photo_url ? (
                 <img src={m.photo_url} alt={m.name} className="w-20 h-20 rounded-full object-cover mx-auto" />
               ) : (

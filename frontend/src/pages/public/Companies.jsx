@@ -63,7 +63,7 @@ export default function Companies() {
       <div className="grid lg:grid-cols-[280px_1fr] gap-8">
         {/* Filters */}
         <aside className="space-y-5">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 sticky top-20">
+          <div className="panel p-5 sticky top-20">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-slate-900">Filtrlər</h3>
               <SlidersHorizontal className="w-4 h-4 text-slate-400" />
@@ -155,7 +155,7 @@ export default function Companies() {
           {loading ? (
             <div className="grid md:grid-cols-2 gap-5">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="bg-white border border-slate-200 rounded-xl p-5 h-64 animate-pulse" />
+                <div key={i} className="panel p-5 h-64 animate-pulse" />
               ))}
             </div>
           ) : (

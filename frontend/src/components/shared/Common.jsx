@@ -1,27 +1,27 @@
 import React from "react";
 
 export function StatCard({ icon: Icon, label, value, change, accent = "blue", testId }) {
-  const accentMap = {
-    blue: "bg-blue-50 text-blue-600",
-    emerald: "bg-emerald-50 text-emerald-600",
-    amber: "bg-amber-50 text-amber-600",
-    rose: "bg-rose-50 text-rose-600",
-    indigo: "bg-indigo-50 text-indigo-600",
+  const iconMap = {
+    blue: "stat-icon-blue",
+    emerald: "stat-icon-emerald",
+    amber: "stat-icon-amber",
+    rose: "stat-icon-rose",
+    indigo: "stat-icon-indigo",
   };
   return (
-    <div data-testid={testId} className="bg-white border border-slate-200 rounded-xl p-5 hover:border-blue-200 hover:shadow-[0_4px_20px_rgba(15,23,42,0.06)] transition-all">
+    <div data-testid={testId} className="panel panel-hover p-5">
       <div className="flex items-start justify-between">
-        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${accentMap[accent]}`}>
+        <div className={`stat-icon w-11 h-11 rounded-xl flex items-center justify-center ${iconMap[accent]}`}>
           {Icon && <Icon className="w-5 h-5" />}
         </div>
         {change != null && (
-          <span className={`text-xs font-semibold tabular-nums ${change >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
+          <span className={`inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums px-1.5 py-0.5 rounded-md ${change >= 0 ? "text-emerald-700 bg-emerald-50" : "text-rose-700 bg-rose-50"}`}>
             {change >= 0 ? "+" : ""}{change}%
           </span>
         )}
       </div>
-      <div className="mt-3 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{value}</div>
-      <div className="text-sm text-slate-500 mt-0.5">{label}</div>
+      <div className="mt-4 text-[26px] leading-none font-bold tracking-tight text-slate-900 tabular-nums">{value}</div>
+      <div className="text-sm text-slate-500 mt-1.5">{label}</div>
     </div>
   );
 }
@@ -59,12 +59,12 @@ export function EmptyState({ icon: Icon, title, description, action }) {
   return (
     <div className="text-center py-16 px-4">
       {Icon && (
-        <div className="w-14 h-14 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-4">
+        <div className="w-16 h-16 rounded-2xl stat-icon stat-icon-blue mx-auto flex items-center justify-center mb-4 shadow-sm">
           <Icon className="w-7 h-7" />
         </div>
       )}
       <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-      {description && <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">{description}</p>}
+      {description && <p className="text-sm text-slate-500 mt-1.5 max-w-md mx-auto leading-relaxed">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -74,10 +74,10 @@ export function PageHeader({ title, description, action }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">{title}</h1>
-        {description && <p className="text-slate-500 mt-1.5">{description}</p>}
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">{title}</h1>
+        {description && <p className="text-slate-500 mt-2 text-sm sm:text-base">{description}</p>}
       </div>
-      {action && <div>{action}</div>}
+      {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }

@@ -70,7 +70,7 @@ export default function ServiceDetail() {
         </div>
 
         <aside className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 sticky top-20">
+          <div className="panel p-5 sticky top-20">
             <div className="text-sm text-slate-500">Bu xidməti təqdim edən</div>
             <Link to={`/companies/${s.company?.slug}`} className="flex items-center gap-3 mt-3 group">
               {s.company?.logo_url && <img src={s.company.logo_url} alt="" className="w-12 h-12 rounded-lg object-cover" />}

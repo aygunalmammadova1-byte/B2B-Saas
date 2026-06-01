@@ -26,7 +26,7 @@ export default function Proposals() {
       ) : (
         <div className="space-y-3">
           {proposals.map((p) => (
-            <div key={p.id} className="bg-white border border-slate-200 rounded-xl p-5">
+            <div key={p.id} className="panel p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   {p.company_logo && <img src={p.company_logo} alt="" className="w-10 h-10 rounded object-cover" />}

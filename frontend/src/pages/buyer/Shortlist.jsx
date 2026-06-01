@@ -37,7 +37,7 @@ export default function BuyerShortlist() {
       ) : (
         <div className="grid md:grid-cols-2 gap-4">
           {companies.map((c) => (
-            <div key={c.id} className="bg-white border border-slate-200 rounded-xl p-5 flex items-center gap-4">
+            <div key={c.id} className="panel p-5 flex items-center gap-4">
               <input type="checkbox" checked={compared.includes(c.id)} onChange={() => toggleCompare(c.id)} className="rounded" data-testid={`compare-toggle-${c.id}`} />
               {c.logo_url ? <img src={c.logo_url} alt="" className="w-12 h-12 rounded-lg object-cover" /> : <div className="w-12 h-12 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center">{c.name[0]}</div>}
               <div className="flex-1 min-w-0">

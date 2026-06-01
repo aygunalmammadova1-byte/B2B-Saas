@@ -46,7 +46,7 @@ export default function Billing() {
       </div>
 
       <h2 className="font-semibold text-slate-900 text-lg mt-8 mb-4">Ödəniş tarixçəsi</h2>
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="panel overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
             <tr><th className="p-4 text-left">Tarix</th><th className="p-4 text-left">Açıqlama</th><th className="p-4 text-left">Məbləğ</th><th className="p-4 text-left">Status</th></tr>

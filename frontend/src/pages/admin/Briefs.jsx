@@ -9,7 +9,7 @@ export default function Briefs() {
   return (
     <div>
       <PageHeader title="Brief-lər" description={`${items.length} brief`} />
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="panel overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
             <tr><th className="p-4 text-left">Başlıq</th><th className="p-4 text-left">Büdcə</th><th className="p-4 text-left">Təklif</th><th className="p-4 text-left">Tarix</th><th className="p-4 text-left">Status</th></tr>

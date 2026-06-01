@@ -61,7 +61,7 @@ export default function Visibility() {
         { label: "Görünürlük" },
       ]} />
       <PageHeader title="Bölmə görünürlüyü" description="Public profilinizdə hansı bölmələrin göstərildiyini və sırasını idarə edin" />
-      <div className="bg-white border border-slate-200 rounded-xl p-2">
+      <div className="panel p-2">
         {sections.map((s, idx) => (
           <div key={s.key} data-testid={`vis-${s.key}`} className="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg">
             <GripVertical className="w-4 h-4 text-slate-300" />

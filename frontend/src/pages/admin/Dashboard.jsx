@@ -40,7 +40,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6 mt-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Aylıq gəlir (AZN)</h3>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={bars}>
@@ -52,7 +52,7 @@ export default function AdminDashboard() {
             </BarChart>
           </ResponsiveContainer>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Şirkət statusu</h3>
           <ResponsiveContainer width="100%" height={260}>
             <PieChart>

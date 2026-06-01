@@ -60,7 +60,7 @@ export default function CompanyProfileEdit() {
         ))}
       </div>
 
-      <form onSubmit={save} className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <form onSubmit={save} className="panel p-6 space-y-4">
         {section === "basic" && (
           <>
             <h3 className="font-semibold text-slate-900 mb-2">Əsas məlumatlar</h3>

@@ -33,7 +33,7 @@ export default function Statistics() {
     <div className="max-w-3xl">
       <Breadcrumbs items={[{ label: "İdarə paneli", to: "/provider/dashboard" }, { label: "Statistika" }]} />
       <PageHeader title="Statistika" description="Şirkət göstəricilərinizi əl ilə daxil edin - public profildə göstəriləcək" />
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <div className="panel p-6 space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           {fields.map((f) => (
             <div key={f.k}>

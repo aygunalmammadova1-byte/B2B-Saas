@@ -24,7 +24,7 @@ export default function Analytics() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Aylıq profil baxışları</h3>
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={viewsData}>
@@ -36,7 +36,7 @@ export default function Analytics() {
             </LineChart>
           </ResponsiveContainer>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="panel p-6">
           <h3 className="font-semibold text-slate-900 mb-4">Aylıq lead-lər</h3>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={leadsData}>

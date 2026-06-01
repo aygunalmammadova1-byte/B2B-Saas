@@ -171,7 +171,7 @@ export default function CompanyProfile() {
             const v = stats[k];
             if (!v) return null;
             return (
-              <div key={k} className="bg-white border border-slate-200 rounded-xl p-5">
+              <div key={k} className="panel p-5">
                 <Icon className="w-5 h-5 text-blue-600" />
                 <div className="text-2xl font-bold tracking-tight text-slate-900 mt-3">{v}</div>
                 <div className="text-xs text-slate-500 mt-1">{l}</div>
@@ -186,7 +186,7 @@ export default function CompanyProfile() {
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 mb-6">Xidmətlər</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {c.services.map((s) => (
-            <Link key={s.id} to={`/service/${s.id}`} className="block bg-white border border-slate-200 rounded-xl p-5 hover:border-blue-300 transition-colors group">
+            <Link key={s.id} to={`/service/${s.id}`} className="block panel p-5 hover:border-blue-300 transition-colors group">
               <h3 className="font-semibold text-slate-900 group-hover:text-blue-600">{s.name}</h3>
               <p className="text-sm text-slate-500 mt-1 line-clamp-2">{s.description}</p>
               <div className="flex gap-4 mt-3 text-xs">
@@ -203,7 +203,7 @@ export default function CompanyProfile() {
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 mb-6">Portfolio</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {c.portfolio.map((p) => (
-            <div key={p.id} className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div key={p.id} className="panel overflow-hidden">
               {p.image_url && <img src={p.image_url} alt={p.title} className="w-full h-44 object-cover" />}
               <div className="p-5">
                 <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">{p.industry}</span>
@@ -222,7 +222,7 @@ export default function CompanyProfile() {
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 mb-6">Case Studies</h2>
         <div className="space-y-5">
           {caseStudies.map((cs) => (
-            <div key={cs.id} className="bg-white border border-slate-200 rounded-xl overflow-hidden grid md:grid-cols-3">
+            <div key={cs.id} className="panel overflow-hidden grid md:grid-cols-3">
               {cs.cover_url && <img src={cs.cover_url} alt="" className="w-full h-full object-cover md:col-span-1" />}
               <div className={`p-6 ${cs.cover_url ? "md:col-span-2" : "md:col-span-3"}`}>
                 <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">{cs.industry} • {cs.client_name}</span>
@@ -244,7 +244,7 @@ export default function CompanyProfile() {
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 mb-6">Komanda</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {c.team.map((t) => (
-            <div key={t.id} className="bg-white border border-slate-200 rounded-xl p-5 text-center">
+            <div key={t.id} className="panel p-5 text-center">
               {t.photo_url ? (
                 <img src={t.photo_url} alt={t.name} className="w-20 h-20 rounded-full object-cover mx-auto" />
               ) : (
@@ -263,13 +263,13 @@ export default function CompanyProfile() {
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 mb-6">Sertifikatlar və mükafatlar</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {(c.certificates || []).map((cert) => (
-            <div key={cert.id} className="bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-3">
+            <div key={cert.id} className="panel p-5 flex items-start gap-3">
               <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><CheckCircle2 className="w-5 h-5" /></div>
               <div><div className="font-semibold text-slate-900">{cert.name}</div><div className="text-sm text-slate-500">{cert.issuer}</div></div>
             </div>
           ))}
           {awards.map((a) => (
-            <div key={a.id} className="bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-3">
+            <div key={a.id} className="panel p-5 flex items-start gap-3">
               <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Trophy className="w-5 h-5" /></div>
               <div><div className="font-semibold text-slate-900">{a.name}</div><div className="text-sm text-slate-500">{a.organization} • {a.year}</div></div>
             </div>
@@ -282,7 +282,7 @@ export default function CompanyProfile() {
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 mb-6">Müştəri rəyləri</h2>
         <div className="space-y-3">
           {c.reviews.map((r) => (
-            <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-5">
+            <div key={r.id} className="panel p-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center">{r.user_name?.[0]}</div>

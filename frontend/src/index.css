@@ -125,6 +125,47 @@ code, .font-mono, .mono-num {
         0 0 0 1px hsl(220 90% 56% / 0.06);
 }
 
+/* Dashboard panel surface — consistent premium container */
+.panel {
+    background: white;
+    border: 1px solid hsl(220 18% 91%);
+    border-radius: 0.875rem;
+    box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.03);
+}
+.panel-hover {
+    transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, transform 0.2s;
+}
+.panel-hover:hover {
+    border-color: hsl(220 90% 56% / 0.35);
+    box-shadow: 0 4px 6px -2px rgb(15 23 42 / 0.05), 0 12px 28px -8px rgb(15 23 42 / 0.10);
+    transform: translateY(-2px);
+}
+
+/* Gradient stat-icon backgrounds */
+.stat-icon { position: relative; overflow: hidden; }
+.stat-icon-blue { background: linear-gradient(135deg, hsl(220 90% 96%), hsl(220 90% 92%)); color: hsl(220 90% 50%); }
+.stat-icon-emerald { background: linear-gradient(135deg, hsl(158 70% 95%), hsl(158 70% 90%)); color: hsl(158 64% 38%); }
+.stat-icon-amber { background: linear-gradient(135deg, hsl(38 95% 95%), hsl(38 95% 90%)); color: hsl(32 90% 45%); }
+.stat-icon-rose { background: linear-gradient(135deg, hsl(350 90% 96%), hsl(350 90% 92%)); color: hsl(348 80% 52%); }
+.stat-icon-indigo { background: linear-gradient(135deg, hsl(245 80% 96%), hsl(245 80% 92%)); color: hsl(245 60% 52%); }
+
+/* Premium primary button with subtle gradient + shine */
+.btn-premium {
+    background: linear-gradient(135deg, hsl(220 90% 56%), hsl(220 85% 48%));
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.18);
+    transition: box-shadow 0.2s, transform 0.15s, filter 0.2s;
+}
+.btn-premium:hover { filter: brightness(1.06); box-shadow: 0 6px 16px -4px hsl(220 90% 56% / 0.45); transform: translateY(-1px); }
+.btn-premium:active { transform: translateY(0); }
+
+/* Sidebar active accent bar */
+.nav-active-bar { position: relative; }
+.nav-active-bar::before {
+    content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 3px; height: 60%; border-radius: 0 4px 4px 0;
+    background: linear-gradient(180deg, hsl(220 90% 56%), hsl(218 100% 62%));
+}
+
 /* Refined button focus rings */
 button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
     outline: 2px solid hsl(220 90% 56%);

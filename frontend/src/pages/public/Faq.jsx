@@ -18,7 +18,7 @@ export default function Faq() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
       <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">Tez-tez verilən suallar</h1>
       <h2 className="text-xl font-semibold mt-10 mb-4 text-slate-900">Buyer-lər üçün</h2>
-      <Accordion type="single" collapsible className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
+      <Accordion type="single" collapsible className="panel divide-y divide-slate-200">
         {buyerFaq.map((f, i) => (
           <AccordionItem key={i} value={`b${i}`} className="px-5">
             <AccordionTrigger className="text-left font-medium">{f.q}</AccordionTrigger>
@@ -27,7 +27,7 @@ export default function Faq() {
         ))}
       </Accordion>
       <h2 className="text-xl font-semibold mt-10 mb-4 text-slate-900">Provider-lər üçün</h2>
-      <Accordion type="single" collapsible className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
+      <Accordion type="single" collapsible className="panel divide-y divide-slate-200">
         {providerFaq.map((f, i) => (
           <AccordionItem key={i} value={`p${i}`} className="px-5">
             <AccordionTrigger className="text-left font-medium">{f.q}</AccordionTrigger>

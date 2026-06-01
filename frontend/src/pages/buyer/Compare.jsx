@@ -39,7 +39,7 @@ export default function BuyerCompare() {
   return (
     <div>
       <PageHeader title="Müqayisə" description={`${companies.length} şirkət müqayisə olunur`} />
-      <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
+      <div className="panel overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50">

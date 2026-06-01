@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export default function CompanyCard({ company, onShortlist, isShortlisted, showCompare, onCompare, compared }) {
   if (!company) return null;
   return (
-    <div data-testid={`company-card-${company.id}`} className="group relative bg-white border border-slate-200 rounded-xl p-5 hover:border-blue-200 hover:shadow-[0_4px_24px_rgba(15,23,42,0.06)] transition-all">
+    <div data-testid={`company-card-${company.id}`} className="group relative panel panel-hover p-5">
       {company.sponsored && (
         <Badge className="absolute top-4 right-4 bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-100 text-[10px]">
           <Crown className="w-3 h-3 mr-1" /> Sponsorlu

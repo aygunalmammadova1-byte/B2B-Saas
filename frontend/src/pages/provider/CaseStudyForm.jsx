@@ -45,7 +45,7 @@ export default function CaseStudyForm() {
       ]} />
       <PageHeader title={editing ? "Case Study redaktə et" : "Yeni Case Study"} />
       <form onSubmit={submit} className="space-y-6">
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <section className="panel p-6 space-y-4">
           <h3 className="font-semibold text-slate-900">Əsas məlumatlar</h3>
           <div><Label>Başlıq *</Label><Input required value={form.title} onChange={(e) => update("title", e.target.value)} className="h-11 mt-1" data-testid="cs-title" /></div>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -54,7 +54,7 @@ export default function CaseStudyForm() {
           </div>
           <div><Label>Cover şəkil URL</Label><Input value={form.cover_url} onChange={(e) => update("cover_url", e.target.value)} className="h-11 mt-1" /></div>
         </section>
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <section className="panel p-6 space-y-4">
           <h3 className="font-semibold text-slate-900">Strukturlaşdırılmış məzmun</h3>
           <div><Label>Challenge *</Label><Textarea required rows={3} value={form.challenge} onChange={(e) => update("challenge", e.target.value)} className="mt-1" /></div>
           <div><Label>Solution *</Label><Textarea required rows={3} value={form.solution} onChange={(e) => update("solution", e.target.value)} className="mt-1" /></div>
